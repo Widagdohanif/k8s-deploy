@@ -1330,3 +1330,37 @@ networkPolicy:
   ## Enable creation of NetworkPolicy resources.
   ##
   enabled: false
+
+grafana:
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+      - name: 'default'
+        orgId: 1
+        folder: ''
+        type: file
+        disableDeletion: false
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards/default
+
+  dashboards:
+    default:
+      # Flask monitoring dashboard
+      flask-monitoring:
+        gnetId: 17629      # Dashboard ID from grafana.com
+        revision: 1
+        datasource: Prometheus
+      
+      # Node monitoring (bonus)
+      node-exporter:
+        gnetId: 1860
+        revision: 27
+        datasource: Prometheus
+        
+      # Kubernetes cluster overview (bonus)
+      kubernetes-overview:
+        gnetId: 7249
+        revision: 1
+        datasource: Prometheus
